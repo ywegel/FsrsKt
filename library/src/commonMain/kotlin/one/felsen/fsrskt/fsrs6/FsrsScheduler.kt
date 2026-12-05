@@ -17,7 +17,8 @@ import kotlin.time.Instant
  *
  * Deviations from py-fsrs:
  * - The configuration is validated (see the exceptions below).
- * - [dayCounter] makes the counting of elapsed days configurable. The default counts like py-fsrs.
+ * - [dayCounter] makes the counting of elapsed days and the due date of cards in review configurable. The default
+ *   counts like py-fsrs.
  * - Reviewing a card without memory state outside [FsrsCardState.LEARNING], or in
  *   [FsrsCardState.RELEARNING] without step, throws an [IllegalArgumentException] instead of failing an `assert`.
  *   A card in [FsrsCardState.LEARNING] without step is treated as step 0, as the py-fsrs `Card` constructor does.
@@ -73,7 +74,7 @@ class FsrsScheduler(
      *
      * Updates the memory state with [FsrsCalculator.review], moves the card through its phases and steps, and
      * schedules it: after a learning or relearning step, or after [nextInterval] whole days (fuzzed, if enabled) in
-     * [FsrsCardState.REVIEW].
+     * [FsrsCardState.REVIEW], placed by [FsrsDayCounter.dueAfter] of [dayCounter].
      *
      * The interval for HARD on step 0 is 1.5 times the step if there is one step, and the mean of the first two steps
      * otherwise. py-fsrs rounds these to whole microseconds; FsrsKt rounds them to whole nanoseconds, half to even.
@@ -115,10 +116,12 @@ class FsrsScheduler(
             }
         }
 
-        val interval = if (enableFuzzing && scheduled.state == FsrsCardState.REVIEW) {
-            FsrsFuzz.fuzzedInterval(scheduled.interval.inWholeDays.toInt(), maximumInterval, random).days
+        val due = if (scheduled.state == FsrsCardState.REVIEW) {
+            val days = scheduled.interval.inWholeDays.toInt()
+            val interval = if (enableFuzzing) FsrsFuzz.fuzzedInterval(days, maximumInterval, random) else days
+            dayCounter.dueAfter(reviewAt, interval)
         } else {
-            scheduled.interval
+            reviewAt + scheduled.interval
         }
 
         val reviewed = FsrsCard(
@@ -126,7 +129,7 @@ class FsrsScheduler(
             step = scheduled.step,
             stability = memoryState.stability,
             difficulty = memoryState.difficulty,
-            due = reviewAt + interval,
+            due = due,
             lastReview = reviewAt,
         )
         return FsrsReviewResult(reviewed, FsrsReviewLog(rating, reviewAt, reviewDuration))
@@ -269,7 +272,8 @@ class FsrsScheduler(
 data class FsrsReviewResult(val card: FsrsCard, val log: FsrsReviewLog) {
 
     /**
-     * The time from the review until the card is due again.
+     * The time from the review until the card is due again. Not whole days for a card in review if the
+     * [FsrsScheduler.dayCounter] places the due date at the start of a day, like [FsrsDayCounter.calendarDays].
      */
     val interval: Duration
         get() = card.due - log.reviewAt

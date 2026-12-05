@@ -35,6 +35,7 @@ final enum class one.felsen.fsrskt.fsrs6/FsrsRating : kotlin/Enum<one.felsen.fsr
 
 abstract fun interface one.felsen.fsrskt.fsrs6/FsrsDayCounter { // one.felsen.fsrskt.fsrs6/FsrsDayCounter|null[0]
     abstract fun elapsedDays(kotlin.time/Instant, kotlin.time/Instant): kotlin/Long // one.felsen.fsrskt.fsrs6/FsrsDayCounter.elapsedDays|elapsedDays(kotlin.time.Instant;kotlin.time.Instant){}[0]
+    open fun dueAfter(kotlin.time/Instant, kotlin/Int): kotlin.time/Instant // one.felsen.fsrskt.fsrs6/FsrsDayCounter.dueAfter|dueAfter(kotlin.time.Instant;kotlin.Int){}[0]
 
     final object Companion { // one.felsen.fsrskt.fsrs6/FsrsDayCounter.Companion|null[0]
         final val WholeDays // one.felsen.fsrskt.fsrs6/FsrsDayCounter.Companion.WholeDays|{}WholeDays[0]
