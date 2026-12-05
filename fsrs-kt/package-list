@@ -41,6 +41,7 @@ $dokka.location:one.felsen.fsrskt.fsrs6/FsrsDayCounter.Companion///PointingToDec
 $dokka.location:one.felsen.fsrskt.fsrs6/FsrsDayCounter.Companion/WholeDays/#/PointingToDeclaration/fsrs-kt/one.felsen.fsrskt.fsrs6/-fsrs-day-counter/-companion/-whole-days.html
 $dokka.location:one.felsen.fsrskt.fsrs6/FsrsDayCounter.Companion/calendarDays/#kotlin.Int#kotlinx.datetime.TimeZone/PointingToDeclaration/fsrs-kt/one.felsen.fsrskt.fsrs6/-fsrs-day-counter/-companion/calendar-days.html
 $dokka.location:one.felsen.fsrskt.fsrs6/FsrsDayCounter///PointingToDeclaration/fsrs-kt/one.felsen.fsrskt.fsrs6/-fsrs-day-counter/index.html
+$dokka.location:one.felsen.fsrskt.fsrs6/FsrsDayCounter/dueAfter/#kotlin.time.Instant#kotlin.Int/PointingToDeclaration/fsrs-kt/one.felsen.fsrskt.fsrs6/-fsrs-day-counter/due-after.html
 $dokka.location:one.felsen.fsrskt.fsrs6/FsrsDayCounter/elapsedDays/#kotlin.time.Instant#kotlin.time.Instant/PointingToDeclaration/fsrs-kt/one.felsen.fsrskt.fsrs6/-fsrs-day-counter/elapsed-days.html
 $dokka.location:one.felsen.fsrskt.fsrs6/FsrsFuzz///PointingToDeclaration/fsrs-kt/one.felsen.fsrskt.fsrs6/-fsrs-fuzz/index.html
 $dokka.location:one.felsen.fsrskt.fsrs6/FsrsFuzz/MIN_FUZZED_INTERVAL/#/PointingToDeclaration/fsrs-kt/one.felsen.fsrskt.fsrs6/-fsrs-fuzz/-m-i-n_-f-u-z-z-e-d_-i-n-t-e-r-v-a-l.html
