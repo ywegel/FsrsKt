@@ -62,6 +62,7 @@ public final class one/felsen/fsrskt/fsrs6/FsrsCardState : java/lang/Enum {
 
 public abstract interface class one/felsen/fsrskt/fsrs6/FsrsDayCounter {
 	public static final field Companion Lone/felsen/fsrskt/fsrs6/FsrsDayCounter$Companion;
+	public fun dueAfter (Lkotlin/time/Instant;I)Lkotlin/time/Instant;
 	public abstract fun elapsedDays (Lkotlin/time/Instant;Lkotlin/time/Instant;)J
 }
 
@@ -69,6 +70,10 @@ public final class one/felsen/fsrskt/fsrs6/FsrsDayCounter$Companion {
 	public final fun calendarDays (ILkotlinx/datetime/TimeZone;)Lone/felsen/fsrskt/fsrs6/FsrsDayCounter;
 	public static synthetic fun calendarDays$default (Lone/felsen/fsrskt/fsrs6/FsrsDayCounter$Companion;ILkotlinx/datetime/TimeZone;ILjava/lang/Object;)Lone/felsen/fsrskt/fsrs6/FsrsDayCounter;
 	public final fun getWholeDays ()Lone/felsen/fsrskt/fsrs6/FsrsDayCounter;
+}
+
+public final class one/felsen/fsrskt/fsrs6/FsrsDayCounter$DefaultImpls {
+	public static fun dueAfter (Lone/felsen/fsrskt/fsrs6/FsrsDayCounter;Lkotlin/time/Instant;I)Lkotlin/time/Instant;
 }
 
 public final class one/felsen/fsrskt/fsrs6/FsrsFuzz {

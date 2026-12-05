@@ -61,7 +61,8 @@ val retrievability = scheduler.retrievability(card, Clock.System.now())
 ```
 
 By default the elapsed days between two reviews are whole 24-hour periods, like in py-fsrs. To count days in the
-learner's time zone, with the day starting at 4 AM, pass `dayCounter = FsrsDayCounter.calendarDays()`.
+learner's time zone, with the day starting at 4 AM, pass `dayCounter = FsrsDayCounter.calendarDays()`. Like in Anki,
+a card in review is then due from the start of its due day, not at the time of day of its last review.
 For reproducible fuzz, pass a seeded `random = Random(seed)`, or turn it off with `enableFuzzing = false`.
 
 ### Basic Implementation

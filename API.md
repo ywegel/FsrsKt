@@ -37,7 +37,7 @@ class FsrsScheduler(
 }
 
 data class FsrsReviewResult(val card: FsrsCard, val log: FsrsReviewLog) {
-    val interval: Duration // card.due - log.reviewAt
+    val interval: Duration // card.due - log.reviewAt; not whole days in review with calendarDays()
 }
 ```
 
@@ -71,6 +71,7 @@ A new card is `FsrsCard(due = now)`. There is no `NEW` state and no card id: the
 ```kotlin
 fun interface FsrsDayCounter {
     fun elapsedDays(from: Instant, to: Instant): Long
+    fun dueAfter(reviewAt: Instant, days: Int): Instant // due date of a card in review; default reviewAt + days * 24 h
     companion object {
         val WholeDays: FsrsDayCounter  // whole 24-hour periods, rounded down (also negative), like py-fsrs
         fun calendarDays(dayCutoffHour: Int = 4, timeZone: TimeZone = TimeZone.currentSystemDefault()): FsrsDayCounter
@@ -80,6 +81,8 @@ fun interface FsrsDayCounter {
 
 Less than 1 elapsed day uses the short-term formulas. With `WholeDays`, 11 PM to 5 AM is 0 days; with
 `calendarDays()` it is 1 day. Learning apps usually want `calendarDays()`; py-fsrs counts like `WholeDays`.
+`calendarDays()` also places a card in review at the start of its due day (the cutoff hour), like Anki: reviewed at
+8 PM with 3 days, it is due at 4 AM three days later. Learning and relearning steps stay exact.
 
 ## FsrsFuzz
 

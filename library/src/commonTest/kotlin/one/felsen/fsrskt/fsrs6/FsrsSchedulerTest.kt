@@ -16,8 +16,8 @@ import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 
 /**
- * Tests what the py-fsrs fixtures do not cover: validation, immutability, the injected [Random], the day counting and
- * the rounding of the HARD step.
+ * Tests what the py-fsrs fixtures do not cover: validation, immutability, the injected [Random], the day counting, the
+ * due dates of [FsrsDayCounter.calendarDays] and the rounding of the HARD step.
  */
 class FsrsSchedulerTest {
 
@@ -143,6 +143,48 @@ class FsrsSchedulerTest {
             fsrs.nextStability(5.0, 10.0, fsrs.retrievability(1.0, 10.0), FsrsRating.GOOD),
             calendarDays.stability,
         )
+    }
+
+    @Test
+    fun calendarDaysPlacesTheDueDateOfACardInReviewAtTheStartOfTheDay() {
+        val reviewAt = Instant.parse("2024-01-11T20:00:00Z")
+        val scheduler = FsrsScheduler(
+            enableFuzzing = false,
+            dayCounter = FsrsDayCounter.calendarDays(dayCutoffHour = 4, timeZone = TimeZone.UTC),
+        )
+
+        val card = scheduler.review(reviewedAt(Instant.parse("2024-01-01T20:00:00Z")), FsrsRating.GOOD, reviewAt).card
+
+        val days = scheduler.nextInterval(checkNotNull(card.stability))
+        assertEquals(Instant.parse("2024-01-11T04:00:00Z") + days.days, card.due)
+    }
+
+    @Test
+    fun calendarDaysFuzzesTheIntervalBeforePlacingTheDueDate() {
+        val lastReview = Instant.parse("2024-01-01T20:00:00Z")
+        val reviewAt = Instant.parse("2024-01-11T20:00:00Z")
+        val wholeDays = FsrsScheduler(random = FixedRandom(0.9))
+        val calendarDays = FsrsScheduler(
+            dayCounter = FsrsDayCounter.calendarDays(dayCutoffHour = 4, timeZone = TimeZone.UTC),
+            random = FixedRandom(0.9),
+        )
+
+        val wholeDaysInterval = wholeDays.review(reviewedAt(lastReview), FsrsRating.GOOD, reviewAt).interval
+        val calendarDaysDue = calendarDays.review(reviewedAt(lastReview), FsrsRating.GOOD, reviewAt).card.due
+
+        assertEquals(Instant.parse("2024-01-11T04:00:00Z") + wholeDaysInterval, calendarDaysDue)
+    }
+
+    @Test
+    fun calendarDaysKeepsLearningAndRelearningStepsExact() {
+        val reviewAt = Instant.parse("2024-01-11T20:00:00Z")
+        val scheduler = FsrsScheduler(dayCounter = FsrsDayCounter.calendarDays(dayCutoffHour = 4, timeZone = TimeZone.UTC))
+
+        val learning = scheduler.review(FsrsCard(due = reviewAt), FsrsRating.GOOD, reviewAt)
+        val relearning = scheduler.review(reviewedAt(Instant.parse("2024-01-01T20:00:00Z")), FsrsRating.AGAIN, reviewAt)
+
+        assertEquals(10.minutes, learning.interval)
+        assertEquals(10.minutes, relearning.interval)
     }
 
     @Test
